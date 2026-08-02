@@ -1,4 +1,4 @@
-package swing.lab;
+package swing.puissance4.Archive;
 
 import java.awt.Color;
 import java.awt.Font;

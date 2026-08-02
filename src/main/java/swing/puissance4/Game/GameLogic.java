@@ -1,10 +1,11 @@
-package swing.lab;
+package swing.puissance4.Game;
 
 import java.util.Arrays;
 
 public class GameLogic {
     private int[][] memoireJetons;
     private int[][] directionsPossibles;
+    private int playerTurn = 1;
 
     public GameLogic(){
         //7 colonnes
@@ -42,12 +43,13 @@ public class GameLogic {
         System.out.println("ajouterJeton called for position x = " + positionX + " and position y = " + positionY);
         boolean isPartieGagnee = false;
         if(this.memoireJetons[positionX][positionY] == 0){
-            this.memoireJetons[positionX][positionY] = 1;
+            this.memoireJetons[positionX][positionY] = this.playerTurn;
             isPartieGagnee = isPartieGagnee(positionX, positionY);
         }
         else{
             System.out.println("Erreur, jeton déjà présent à cette position");
         }
+        this.changePlayerTurn();
         return isPartieGagnee;
     }
 
@@ -63,7 +65,7 @@ public class GameLogic {
                 int xPositionToCheck = multipleVecteur*direction[0] + positionXDernierJeton;
                 int yPositionToCheck = multipleVecteur*direction[1] + positionYDernierJeton;
                 System.out.println("While for direction x = " + xPositionToCheck + " y = " + yPositionToCheck);
-                if(isPositionDansLaGrille(xPositionToCheck, yPositionToCheck) && this.memoireJetons[xPositionToCheck][yPositionToCheck] == 1){
+                if(isPositionDansLaGrille(xPositionToCheck, yPositionToCheck) && this.memoireJetons[xPositionToCheck][yPositionToCheck] == this.playerTurn){
                     System.out.println("J'ai trouvé un jeton voisin en x = " + xPositionToCheck + " y = " + yPositionToCheck);
                     score++;
                     if(score == 4){
@@ -87,6 +89,19 @@ public class GameLogic {
     private boolean isPositionDansLaGrille(int x, int y){
         //System.out.println("Contrôle dans la grille pour x = " + x + " y = " + y);
         return(x >= 0 && x <= 5 && y >= 0 && y <= 6);
+    }
+
+    private void changePlayerTurn(){
+        if(this.playerTurn == 1){
+            this.playerTurn = 2;
+        }
+        else{
+            this.playerTurn = 1;
+        }
+    }
+
+    public int getPlayerTurn(){
+        return this.playerTurn;
     }
 
 }

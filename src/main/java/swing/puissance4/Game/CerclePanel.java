@@ -1,4 +1,4 @@
-package swing.lab;
+package swing.puissance4.Game;
 
 import java.awt.Color;
 import java.awt.Dimension;
@@ -20,7 +20,7 @@ public class CerclePanel extends JPanel {
     private int yScreenSizePortionOffSet ;
     private ArrayList<Cercle> listeCercles = new ArrayList<>();
     private int rayon = 50; // Rayon du cercle
-    private boolean partieTerminee = false;
+    private boolean partieTerminee = false; //Booleen indiquant si on doit afficher le texte de fin de partie
     private GameLogic gameLogic;
 
     public CerclePanel(int xSize, int ySize) {
@@ -39,7 +39,7 @@ public class CerclePanel extends JPanel {
         for(int i = 0; i < 7; i++){
             for(int j = 0; j < 6; j++){
                 Point centre = new Point(xScreenSizePortionOffset + xScreenSizePortion*i, yScreenSizePortionOffSet + yScreenSizePortion*j);
-                listeCercles.add(new Cercle(centre, false, j, i));
+                listeCercles.add(new Cercle(centre, 0, j, i));
                 System.out.println("cercle colonne " + i + " ligne " + j + " ajouté");
             }
         }
@@ -53,7 +53,7 @@ public class CerclePanel extends JPanel {
                 // Vérifie si le clic est à l'intérieur du cercle
                 if (cercleTrouve != null) {
                     partieTerminee = gameLogic.ajouterJeton(cercleTrouve.getNumLigne(), cercleTrouve.getNumColonne());
-                    cercleTrouve.setEstClique(!cercleTrouve.isEstClique());
+                    cercleTrouve.setCercleOwner(gameLogic.getPlayerTurn());
                     repaint(); // Redessine le cercle
                 }
             }
@@ -90,10 +90,10 @@ public class CerclePanel extends JPanel {
         }
         // Dessine le cercle    
         for(Cercle cercle : listeCercles) {
-            if (cercle.isEstClique()) {
-                g.setColor(Color.RED); // Couleur si cliqué
-            } else {
-                g.setColor(Color.BLUE); // Couleur par défaut
+            switch (cercle.getCercleOwner()) {
+                case 1 -> g.setColor(Color.RED); // Couleur si cliqué par le joueur 1
+                case 2 -> g.setColor(Color.BLUE); // Couleur si cliqué par le joueur 2
+                default -> g.setColor(Color.GRAY); // Couleur par défaut
             }
             g.fillOval(cercle.getCentre().x - rayon, cercle.getCentre().y - rayon, rayon*2, rayon*2);
         }
@@ -102,5 +102,15 @@ public class CerclePanel extends JPanel {
     @Override
     public Dimension getPreferredSize(){
         return new Dimension(800, 600);
+    }
+
+    public void resetCercles(){
+        for(Cercle cercle : listeCercles){
+            cercle.setCercleOwner(0);
+        }
+
+        this.gameLogic = new GameLogic();
+        partieTerminee = false;
+        System.out.println("RESET CERCLE CALLED");
     }
 }

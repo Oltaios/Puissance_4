@@ -1,23 +1,23 @@
-package swing.lab;
+package swing.puissance4.Game;
 
 import java.awt.Point;
 
 public class Cercle {
     private Point centre;
-    private boolean estClique;
+    private int cercleOwner;
     private int numLigne;
     private int numColonne;
 
-    public Cercle(Point centre, boolean estClique, int numLigne, int numColonne){
+    public Cercle(Point centre, int cercleOwner, int numLigne, int numColonne){
         this.centre = centre;
-        this.estClique = estClique;
+        this.cercleOwner = cercleOwner;
         this.numLigne = numLigne;
         this.numColonne = numColonne;
     }
 
     @Override
     public String toString(){
-        return "------Cercle------\n--Numéro ligne = " + numLigne + "--\n--Numéro colonne = " + numColonne + "--\n--Cliqué = " + estClique + "--";
+        return "------Cercle------\n--Numéro ligne = " + numLigne + "--\n--Numéro colonne = " + numColonne + "--\n--Etat cercle = " + cercleOwner + "--";
     }
 
     public Point getCentre() {
@@ -28,12 +28,12 @@ public class Cercle {
         this.centre = centre;
     }
 
-    public boolean isEstClique() {
-        return estClique;
+    public int getCercleOwner() {
+        return cercleOwner;
     }
 
-    public void setEstClique(boolean estClique) {
-        this.estClique = estClique;
+    public void setCercleOwner(int cercleOwner) {
+        this.cercleOwner = cercleOwner;
     }
 
     public int getNumLigne() {

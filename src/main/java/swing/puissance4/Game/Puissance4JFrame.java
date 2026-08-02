@@ -1,6 +1,7 @@
-package swing.lab;
+package swing.puissance4.Game;
 
 import java.awt.BorderLayout;
+import java.awt.event.ActionEvent;
 
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -8,8 +9,10 @@ import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
-public class Fenetre extends JFrame {
-  public Fenetre(){
+public class Puissance4JFrame extends JFrame {
+  CerclePanel cerclePanel;
+
+  public Puissance4JFrame(){
 
     this.setTitle("Puissance 4");
     //this.setLocationRelativeTo(null);
@@ -18,13 +21,16 @@ public class Fenetre extends JFrame {
     JPanel buttonPanel = new JPanel();
     buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.X_AXIS));
     buttonPanel.add(Box.createHorizontalGlue());
-    buttonPanel.add(Box.createVerticalGlue());
-    buttonPanel.add(new JButton("Restart"));
+    JButton buttonRestart = new JButton("Restart");
+    buttonRestart.addActionListener((ActionEvent e) -> {
+      restartGame();
+      System.out.println("I CLICKED ON RESTART"); 
+    });
+    buttonPanel.add(buttonRestart);
     buttonPanel.add(Box.createHorizontalGlue());
-    buttonPanel.add(Box.createVerticalGlue());
     this.setVisible(true);
     //JPanel cerclePanel = new CerclePanel(2560, 1440);
-    JPanel cerclePanel = new CerclePanel(this.getWidth(), this.getHeight());
+    cerclePanel = new CerclePanel(this.getWidth(), this.getHeight());
 
     this.getContentPane().setLayout(new BorderLayout());
     this.getContentPane().add(BorderLayout.CENTER,cerclePanel);
@@ -35,4 +41,13 @@ public class Fenetre extends JFrame {
     this.repaint();
 
   }
+
+  public void restartGame(){
+    //cerclePanel = new CerclePanel(this.getWidth(), this.getHeight());
+    //this.getContentPane().add(BorderLayout.CENTER,cerclePanel);
+    cerclePanel.resetCercles();
+    this.revalidate();
+    this.repaint();
+  }
+
 }

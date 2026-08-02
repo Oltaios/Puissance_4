@@ -1,4 +1,4 @@
-package swing.lab;
+package swing.puissance4.Archive;
 
 import java.awt.Graphics;
 
@@ -11,8 +11,6 @@ public class PanneauPuissance4 extends JPanel {
     private int xScreenSizePortionOffset;
     private int yScreenSizePortion;
     private int yScreenSizePortionOffSet;
-    
-
 
 
     public PanneauPuissance4() {
